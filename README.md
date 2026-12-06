@@ -1,38 +1,48 @@
-# Scissor Jack Design Modification and Finite Element Analysis
+# Scissor Jack Design Modification and FEA
 
-A Design of Machine Elements course project involving CAD modification and static structural analysis of a scissor-jack assembly using Autodesk Fusion 360.
+**Course:** ME3070A - Design of Machine Elements, Problem 3
+**CAD and analysis:** Autodesk Fusion 360
+**Final study:** Static Stress, Study 2, 2 December 2026
 
-## Project objective
+This was a course project on modifying a scissor-jack design and checking it with Fusion 360 static structural analysis. The repository contains the Fusion files, the exported Study 2 report and selected screenshots.
 
-Modify a conventional scissor-jack assembly and evaluate its structural response under a specified lifting load. The work involved iterative changes to component geometry, connection details, and material assignments, followed by Fusion 360 static-stress simulation.
+## Design changes
 
-## Design and material work
+Across the design iterations, I changed the link geometry, plate arrangement, pins and connection details. I also assigned materials to different component groups and reran the analysis.
 
-The design iterations considered link geometry and thickness, pin and connection dimensions, and material assignments for different assembly components. The final Study 2 report records the following material groups:
+## Final Study 2 results
 
-- Steel ASTM A36
-- Steel AISI 1022
-- Steel AISI 1045 (annealed)
+| Quantity | Result |
+|---|---:|
+| Applied load | 4,448 N downward |
+| Minimum factor of safety | 1.264 |
+| Maximum von Mises stress | 263.037 MPa |
+| Maximum displacement | 0.199 mm |
+| Maximum contact pressure | 224.168 MPa |
+| Mesh elements | 847,724 |
 
-The final report identifies the analyzed Fusion 360 model as `scissor_jack_REV_B`.
+Fusion 360 flags the minimum factor of safety as below the target set for the study. Its Guided Results message warns that the design may bend permanently or break under the current analysis criteria. This design needs more work; the result should not be treated as proof that the jack is safe to use.
 
-## Final recorded simulation (Study 2)
+## Materials in the final study
 
-- Applied load: 4,448 N
-- Minimum reported factor of safety: 1.264
-- Maximum von Mises stress: 263.037 MPa
-- Maximum total displacement: 0.199 mm
-- Mesh: 847,724 elements, with two adaptive refinement steps and a 5% results-convergence tolerance
-- Study report creation date: 2 December 2026
+| Component group | Material | Yield strength in Fusion report |
+|---|---|---:|
+| Links and cap pieces | ASTM A36 steel | 248.225 MPa |
+| Base/top blocks, nut block, screw and trunnion | AISI 1022 steel | 360 MPa |
+| Pins | AISI 1045 225 ANLD (annealed) | 516 MPa |
 
-**Important interpretation:** Fusion 360's guided-results message flags this study as below its configured safety-factor target and states that the design may bend permanently or break. The reported factor of safety is a simulation output, not proof that the jack is safe for real-world use. The result depends on the assigned materials, contacts, constraints, loading, and mesh; further design iteration and validation are required.
+## Files
 
-## Repository contents
+- `model/scissor_jack_REV_B.f3d` is the Fusion design file.
+- `model/scissor_jack_REV_B.f3z` is the Fusion archive.
+- `reports/Fusion_Study_2_2026-12-02.html` is the exported Study 2 report.
+- `figures/` contains CAD views and selected result screenshots.
+- `RESULTS_AND_ASSUMPTIONS.md` lists the dimensions, material data, study settings and limitations.
 
-The final Fusion 360 model, the 2 December 2026 Study 2 report, and correctly identified result screenshots will be added after the working files are checked and cleaned. Older study versions and temporary project files will not be treated as final results.
+Open the `.f3d` or `.f3z` file in Fusion 360. The HTML report can be opened in a browser.
 
-## Tools
+## Limitations
 
-- Autodesk Fusion 360
-- Static structural Finite Element Analysis (FEA)
-- CAD design modification and material assignment
+The final study used a 3.0 mm average element size, parabolic elements, two adaptive refinement steps and a 5% convergence-tolerance setting. A separate four-level mesh-convergence study was not completed. The total reaction force was also not independently checked against the 4,448 N applied load. No physical jack was built and tested as part of the evidence in this repository.
+
+This is an academic CAD and FEA project, not a certified or manufacturing-ready lifting device.
